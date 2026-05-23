@@ -1,0 +1,23 @@
+[package]
+name = "pysqlast"
+version = "0.1.0"
+edition = "2021"
+description = "Python bindings to sqlparser-rs for read-only SQL AST tooling"
+license = "Apache-2.0"
+repository = "https://github.com/ssskip/pysqlast"
+
+[lib]
+name = "_pysqlast"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py38"] }
+pythonize = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlparser = { version = "0.52", features = ["visitor", "serde"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
